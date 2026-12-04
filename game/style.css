@@ -1,0 +1,101 @@
+/* Letter Tide — bright seaside look, big readable type, fits 1280x800. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: linear-gradient(160deg, #7fd8f7 0%, #b8f1e4 55%, #fff3c4 100%);
+  color: #073b4c; min-height: 100vh; overflow: hidden;
+}
+#app { display: flex; gap: 18px; max-width: 1260px; margin: 0 auto; padding: 14px 18px; height: 100vh; }
+
+/* ---- how-to panel (always visible, carries rules into screenshots) ---- */
+#howto {
+  width: 300px; flex: none; background: rgba(255,255,255,.92);
+  border: 4px solid #073b4c; border-radius: 24px; padding: 20px 22px;
+  box-shadow: 0 10px 0 rgba(7,59,76,.25); overflow: hidden;
+}
+.logo { font-size: 44px; font-weight: 900; line-height: 1.02; letter-spacing: 1px; color: #0077b6; }
+.tag { font-size: 17px; font-weight: 700; margin: 10px 0 14px; line-height: 1.35; }
+#howto h2 { font-size: 15px; letter-spacing: 2px; color: #e76f51; margin: 14px 0 6px; }
+#howto li { font-size: 15.5px; line-height: 1.38; margin: 0 0 7px 20px; }
+.keys { margin-top: 14px; font-size: 13.5px; background: #e0f7fa; border-radius: 12px; padding: 9px 11px; line-height: 1.5; }
+
+/* ---- stage ---- */
+#stage { flex: 1; position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#hud { display: flex; align-items: center; gap: 14px; }
+.stat {
+  background: #fff; border: 3px solid #073b4c; border-radius: 16px;
+  padding: 6px 16px; box-shadow: 0 5px 0 rgba(7,59,76,.25); text-align: center;
+}
+.stat span { display: block; font-size: 11px; font-weight: 900; letter-spacing: 2px; color: #0077b6; }
+.stat strong { font-size: 30px; line-height: 1.05; }
+.stat small { font-size: 15px; font-weight: 700; color: #5b7d8a; }
+#tidewrap { flex: 1; font-weight: 900; letter-spacing: 1px; font-size: 14px; }
+#tidebar { height: 26px; border: 3px solid #073b4c; border-radius: 14px; background: #fff; overflow: hidden; margin-top: 3px; }
+#tidefill { height: 100%; width: 12%; border-radius: 10px; background: linear-gradient(90deg, #00b4d8, #0077b6, #e76f51); }
+
+/* ---- tide pool with drifting letter bubbles ---- */
+#pool {
+  position: relative; flex: 1; min-height: 300px; border: 4px solid #073b4c; border-radius: 28px;
+  background:
+    radial-gradient(circle at 18% 78%, rgba(255,255,255,.55) 0 26px, transparent 27px),
+    radial-gradient(circle at 82% 22%, rgba(255,255,255,.5) 0 20px, transparent 21px),
+    radial-gradient(circle at 62% 84%, rgba(255,255,255,.45) 0 15px, transparent 16px),
+    linear-gradient(180deg, #48cae4 0%, #00b4d8 58%, #0077b6 100%);
+  box-shadow: inset 0 -26px 0 rgba(3,4,94,.28), 0 10px 0 rgba(7,59,76,.25);
+  overflow: hidden;
+}
+.bubble {
+  position: absolute; width: 92px; height: 92px; border-radius: 50%;
+  border: 4px solid #073b4c; background: radial-gradient(circle at 32% 28%, #ffffff, #caf0f8 70%);
+  font: 900 46px "Trebuchet MS", Verdana, sans-serif; color: #073b4c;
+  cursor: pointer; box-shadow: 0 7px 0 rgba(7,59,76,.35);
+  animation: drift 3.6s ease-in-out infinite alternate;
+}
+.bubble:hover { transform: scale(1.08); }
+.bubble.used { opacity: .22; pointer-events: none; transform: scale(.82); }
+.bubble.glow {
+  background: radial-gradient(circle at 32% 28%, #fffbe6, #ffd60a 72%);
+  border-color: #9a6a00; box-shadow: 0 0 0 6px rgba(255,214,10,.55), 0 7px 0 rgba(7,59,76,.35);
+}
+.bubble .star { position: absolute; top: -16px; right: -6px; font-size: 26px; }
+@keyframes drift { from { translate: 0 -7px; } to { translate: 0 9px; } }
+
+/* ---- feedback, tray, buttons ---- */
+#feedback {
+  min-height: 46px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 21px; font-weight: 900; background: rgba(255,255,255,.94);
+  border: 3px solid #073b4c; border-radius: 16px; padding: 6px 14px;
+}
+#feedback.good { background: #d8f3dc; color: #14532d; }
+#feedback.bad { background: #ffe5d9; color: #7f1d1d; }
+#trayrow { display: flex; gap: 10px; align-items: stretch; }
+#tray {
+  flex: 1; min-height: 74px; display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: #073b4c; border-radius: 18px; padding: 8px;
+}
+.traytile {
+  width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  background: #ffd60a; border: 3px solid #fff; font-size: 34px; font-weight: 900; color: #073b4c;
+}
+.trayempty { color: #caf0f8; font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+button {
+  font: 900 17px "Trebuchet MS", Verdana, sans-serif; color: #073b4c; cursor: pointer;
+  background: #fff; border: 3px solid #073b4c; border-radius: 16px; padding: 0 18px;
+  box-shadow: 0 5px 0 rgba(7,59,76,.35);
+}
+button:hover { transform: translateY(-2px); }
+#send { background: #06d6a0; font-size: 21px; padding: 0 26px; }
+#history { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#historylist { color: #0077b6; }
+
+/* ---- start / end overlay ---- */
+#overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(7,59,76,.34); border-radius: 24px; z-index: 5; }
+#overlay.hidden { display: none; }
+#overlaycard {
+  width: 560px; max-width: 92%; text-align: center; background: #fff;
+  border: 5px solid #073b4c; border-radius: 28px; padding: 34px 40px; box-shadow: 0 14px 0 rgba(7,59,76,.3);
+}
+#overlaycard h1 { font-size: 52px; color: #0077b6; margin-bottom: 12px; }
+#overlaycard p { font-size: 20px; line-height: 1.45; font-weight: 600; }
+#start { margin-top: 22px; background: #ffd60a; font-size: 26px; padding: 16px 34px; border-radius: 20px; }
+#overlaycard .small { margin-top: 14px; font-size: 14px; color: #5b7d8a; }
