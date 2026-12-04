@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Tide — catch drifting letters, build words, beat the tide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <aside id="howto" aria-label="How to play">
+    <div class="logo">🌊 LETTER<br>TIDE</div>
+    <p class="tag">Letters drift in the tide pool.<br>Catch them. Spell words.<br>Beat the rising tide!</p>
+    <h2>HOW TO PLAY</h2>
+    <ol>
+      <li><b>Click</b> drifting letters — or <b>type</b> them — to build a word in the tray.</li>
+      <li>Press <b>Enter</b> (or SEND) to score. Words need <b>3+ letters</b>.</li>
+      <li>Longer words score much more and <b>push the tide back</b>.</li>
+    </ol>
+    <h2>THE TWIST</h2>
+    <ul>
+      <li>⭐ The <b>glowing tide-letter</b> doubles any word that uses it.</li>
+      <li>🔗 <b>Chain:</b> start your next word with the last letter of the previous word for a growing bonus.</li>
+      <li>🌊 The tide rises every second. Reach <b>300 points</b> before it floods the pool!</li>
+    </ul>
+    <p class="keys">Keys: <b>A–Z</b> pick · <b>⌫</b> undo · <b>Enter</b> send · <b>Esc</b> clear · <b>H</b> hint (−15)</p>
+  </aside>
+
+  <section id="stage">
+    <header id="hud">
+      <div class="stat"><span>SCORE</span><strong id="score">0</strong><small>/ 300</small></div>
+      <div class="stat"><span>CHAIN</span><strong id="chain">×1</strong></div>
+      <div class="stat"><span>WORDS</span><strong id="wordcount">0</strong></div>
+      <div id="tidewrap">
+        <span>🌊 TIDE</span>
+        <div id="tidebar"><div id="tidefill"></div></div>
+      </div>
+    </header>
+
+    <div id="pool" aria-label="Drifting letters"></div>
+
+    <div id="feedback" role="status">Click letters or type to build your first word!</div>
+
+    <div id="trayrow">
+      <div id="tray" aria-label="Your word"></div>
+      <button id="undo" type="button">⌫ Undo</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="hint" type="button">💡 Hint −15</button>
+      <button id="send" type="button">SEND ⏎</button>
+    </div>
+
+    <div id="history"><span>Caught words:</span> <span id="historylist">—</span></div>
+
+    <div id="overlay">
+      <div id="overlaycard">
+        <h1 id="overlaytitle">🌊 Letter Tide</h1>
+        <p id="overlaytext">Catch drifting letters, spell words, use the ⭐ glowing letter to double your score, chain word-endings into word-beginnings, and reach 300 points before the tide floods the pool.</p>
+        <button id="start" type="button">▶ Start playing</button>
+        <p class="small">Mouse or keyboard · one short round · no install</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
